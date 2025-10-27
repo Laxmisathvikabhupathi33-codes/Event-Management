@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Student Registration</h1>
+        <% if (typeof error !== 'undefined') { %>
+            <p style="color: red;"><%= error %></p>
+        <% } %>
+        <form action="/student-register" method="POST">
+            <input type="text" name="name" placeholder="Student Name" required>
+            <input type="text" name="hallticketno" placeholder="Hall Ticket Number" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="tel" name="contactno" placeholder="Contact Number" required>
+            <button type="submit">Register</button>
+        </form>
+        <p>Already registered? <a href="/student-login">Login here</a></p>
+        <a href="/">Back to Home</a>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.9.3/tsparticles.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="/js/scripts.js"></script>
+    <script src="/js/cosmic-background.js"></script>
+</body>
+</html>

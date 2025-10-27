@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Event</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Edit Event</h1>
+        <div class="dashboard">
+            <form action="/update-event/<%= event.id %>" method="POST" id="event-form">
+                <input type="text" name="name" placeholder="Event Name" value="<%= event.name %>" required>
+                <input type="time" name="time" value="<%= event.time %>" required>
+                <input type="date" name="date" value="<%= event.date %>" required>
+                <input type="text" name="place" placeholder="Place" value="<%= event.place %>" required>
+
+                <label for="rewardType">Reward Type:</label>
+                <select name="rewardType" id="rewardType" required>
+                    <option value="certificate" <%= event.rewardType === 'certificate' ? 'selected' : '' %>>Certificate</option>
+                    <option value="points" <%= event.rewardType === 'points' ? 'selected' : '' %>>Points/Credits</option>
+                </select>
+
+                <h3>Event Schedule</h3>
+                <div class="schedule-container">
+                    <table id="schedule-table" class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Work/Activity</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="schedule-body">
+                        <% if (event.schedule && event.schedule.length > 0) { %>
+                                <% event.schedule.forEach((item, index) => { %>
+                                    <tr>
+                                        <td><input type="time" name="schedule_time_<%= index %>" value="<%= item.time %>" required></td>
+                                        <td><input type="text" name="schedule_activity_<%= index %>" value="<%= item.activity %>" placeholder="e.g., Speech" required></td>
+                                        <td><button type="button" class="remove-btn" onclick="removeRow(this)">Remove</button></td>
+                                    </tr>
+                                <% }) %>
+                            <% } else { %>
+                                <tr>
+                                    <td><input type="time" name="schedule_time_0" required></td>
+                                    <td><input type="text" name="schedule_activity_0" placeholder="e.g., Speech" required></td>
+                                    <td><button type="button" class="remove-btn" onclick="removeRow(this)">Remove</button></td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                    <button type="button" class="add-btn" onclick="addRow()">+ Add Schedule Item</button>
+                </div>
+
+                <button type="submit" class="submit-btn">Update Event</button>
+            </form>
+        </div>
+        <a href="/organizer-dashboard">Back to Dashboard</a>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.9.3/tsparticles.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="/js/scripts.js"></script>
+    <script src="/js/cosmic-background.js"></script>
+    <script>
+        let rowCount = 1;
+
+        function addRow() {
+            const tbody = document.getElementById('schedule-body');
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><input type="time" name="schedule_time_${rowCount}" required></td>
+                <td><input type="text" name="schedule_activity_${rowCount}" placeholder="e.g., Speech" required></td>
+                <td><button type="button" class="remove-btn" onclick="removeRow(this)">Remove</button></td>
+            `;
+            tbody.appendChild(row);
+            rowCount++;
+        }
+
+        function removeRow(button) {
+            const row = button.parentNode.parentNode;
+            row.parentNode.removeChild(row);
+        }
+    </script>
+</body>
+</html>

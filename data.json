@@ -1,0 +1,19 @@
+{
+  "students": [
+    {
+      "name": "Bhupathi Laxmisathvika",
+      "hallticketno": "236Y1A6628",
+      "email": "sathvikabhupathi33@gmail.com",
+      "contactno": "9059449457"
+    }
+  ],
+  "organizers": [
+    {
+      "username": "Meghana",
+      "email": "meghanareddyvallem@gmail.com",
+      "contactno": "8143929834"
+    }
+  ],
+  "events": [],
+  "certificates": []
+}

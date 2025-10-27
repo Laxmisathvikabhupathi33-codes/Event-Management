@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management Portal</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.0.0/build/SplineViewer.js"></script>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/">Home</a>
+            <a href="/student-login">Student Login</a>
+            <a href="/organizer-login">Organizer Login</a>
+        </div>
+    </nav>
+    <div class="container">
+        <h1>Welcome to College Event Management Portal</h1>
+        <div class="login-blocks">
+            <div class="block student-block" onclick="navigateTo('/student-login')">
+                <spline-viewer url="https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splinecode"></spline-viewer>
+                <div class="block-overlay">
+                    <h2>Student Login</h2>
+                    <p>Access your dashboard, view events, and download certificates</p>
+                </div>
+            </div>
+            <div class="block organizer-block" onclick="navigateTo('/organizer-login')">
+                <spline-viewer url="https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splinecode"></spline-viewer>
+                <div class="block-overlay">
+                    <h2>Organizer Login</h2>
+                    <p>Manage events, post new events, and upload certificates</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Falling Shiny Stars Animation -->
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+
+    <!-- Meteor Animation -->
+    <div class="meteor"></div>
+    <div class="meteor"></div>
+    <div class="meteor"></div>
+    <div class="meteor"></div>
+    <div class="meteor"></div>
+    <div class="meteor"></div>
+    <div class="meteor"></div>
+    <div class="meteor"></div>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.9.3/tsparticles.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="/js/scripts.js"></script>
+    <script src="/js/cosmic-background.js"></script>
+</body>
+</html>
